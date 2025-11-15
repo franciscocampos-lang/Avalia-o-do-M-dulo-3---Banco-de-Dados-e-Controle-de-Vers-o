@@ -1,0 +1,30 @@
+Planejamento do Projeto
+
+
+1*Modelagem e Manipulação de Banco de Dados
+
+
+ENTIDADES: 
+1-CONSIGNANTE
+2-VEÍCULO 
+3-VENDA
+
+
+PROPÓSITO:
+1- Dados do proprietário do veículo.		
+2- Detalhes do veículo consignado.
+3- Registro da negociação e do cálculo do Split (Margem).
+
+
+
+CHAVE PRIMÁRIA: 
+1- consignante_id
+2- veiculo_id
+3- venda_id
+
+
+
+CHAVES ESTRANGEIRAS
+1- N/A
+2- consignante_id (FK)
+3- veiculo_id (FK)

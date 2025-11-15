@@ -1,0 +1,37 @@
+3* Operações de Manipulação de Dados (SQL DML)
+
+*INSERÇÃO(CREATE)
+-- 1. Inserir um novo Consignante
+INSERT INTO CONSIGNANTE (nome, cpf_cnpj, telefone, email) 
+VALUES ('João da Silva', '12345678900', '9999-8888', 'joao@email.com');
+
+-- 2. Inserir um Veículo Consignado
+INSERT INTO VEICULO (consignante_id, marca, modelo, ano, placa, preco_venda_sugerido) 
+VALUES (1, 'Toyota', 'Corolla XEi', 2020, 'ABC1234', 95000.00);
+
+*Atualização (UPDATE)
+-- Consultar todos os veículos "EM ESTOQUE" com o nome do consignante
+SELECT 
+    V.modelo, 
+    V.preco_venda_sugerido, 
+    C.nome AS consignante_responsavel
+FROM VEICULO V
+JOIN CONSIGNANTE C ON V.consignante_id = C.consignante_id
+WHERE V.status = 'EM ESTOQUE';
+
+
+*Consulta (READ)
+-- Consultar todos os veículos "EM ESTOQUE" com o nome do consignante
+SELECT 
+    V.modelo, 
+    V.preco_venda_sugerido, 
+    C.nome AS consignante_responsavel
+FROM VEICULO V
+JOIN CONSIGNANTE C ON V.consignante_id = C.consignante_id
+WHERE V.status = 'EM ESTOQUE';
+
+
+Remoção (DELETE)
+-- Remover um veículo que foi devolvido ao consignante (se não houver FK em VENDA)
+DELETE FROM VEICULO 
+WHERE veiculo_id = 2 AND status = 'DEVOLVIDO';

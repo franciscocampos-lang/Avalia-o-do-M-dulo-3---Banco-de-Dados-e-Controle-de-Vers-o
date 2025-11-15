@@ -1,0 +1,38 @@
+2* Esquema do Banco de Dados (SQL DDL)
+Aqui está o código SQL para criar o esquema (usando PostgreSQL/MySQL como referência):
+
+-SQL
+-- ENTIDADE 1: CONSIGNANTE
+CREATE TABLE CONSIGNANTE (
+    consignante_id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf_cnpj VARCHAR(14) UNIQUE NOT NULL,
+    telefone VARCHAR(15),
+    email VARCHAR(100)
+);
+
+-- ENTIDADE 2: VEICULO
+-- O preco_venda é o valor de venda inicial, o preco_minimo é o "teto" do consignante
+CREATE TABLE VEICULO (
+    veiculo_id SERIAL PRIMARY KEY,
+    consignante_id INTEGER NOT NULL REFERENCES CONSIGNANTE(consignante_id),
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    ano INTEGER,
+    placa VARCHAR(7) UNIQUE NOT NULL,
+    status VARCHAR(20) DEFAULT 'EM ESTOQUE' CHECK (status IN ('EM ESTOQUE', 'VENDIDO', 'DEVOLVIDO')),
+    preco_venda_sugerido DECIMAL(10, 2) NOT NULL
+);
+
+-- ENTIDADE 3: VENDA
+-- Armazena o resultado do seu cálculo de Split 50/50
+CREATE TABLE VENDA (
+    venda_id SERIAL PRIMARY KEY,
+    veiculo_id INTEGER UNIQUE NOT NULL REFERENCES VEICULO(veiculo_id),
+    data_venda DATE NOT NULL,
+    preco_venda_final DECIMAL(10, 2) NOT NULL,
+    margem_loja DECIMAL(10, 2) NOT NULL, -- 50% do PV Final
+    valor_consignante DECIMAL(10, 2) NOT NULL, -- 50% do PV Final
+    comissao_vendedor DECIMAL(10, 2) DEFAULT 0.00, -- Baseado na parametrização interna da Loja
+    lucro_liquido_loja DECIMAL(10, 2) DEFAULT 0.00
+);
